@@ -34,7 +34,10 @@ def run_one(cfg, log, stage):
     model, metrics, data_id = train(cfg)
     run_id = log.record(cfg.as_dict(), metrics, data_id, note=stage)
     row = {"run_id": run_id, "stage": stage, "candidate": describe(cfg)}
-    row |= {"seed": cfg.seed, "data_id": data_id} | metrics
+    rounded = {
+        k: round(v, 4) if isinstance(v, float) else v for k, v in metrics.items()
+    }
+    row |= {"seed": cfg.seed, "data_id": data_id} | rounded
     print(
         f"{run_id}  {stage:<8} {row['candidate']:<28} seed {cfg.seed:<3} "
         f"val AP {metrics['val_average_precision']:.3f}"
@@ -96,7 +99,7 @@ def sweep(args, environ):
     ranked = sorted(swept, key=lambda p: -p[1]["val_average_precision"])
 
     summary = []
-    for cfg, _ in ranked[: plan["repeat_top"]]:
+    for cfg, _ in ranked:
         scores = []
         for seed in plan["seeds"]:
             _, row = run_one(
