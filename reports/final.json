@@ -1,0 +1,102 @@
+{
+  "chosen": "logreg C=0.1",
+  "reason": "highest mean validation average precision over the seeds",
+  "chosen_on": "validation average precision, mean over seeds 42, 1, 2",
+  "settings": {
+    "seed": 42,
+    "model": "logreg",
+    "C": 0.1,
+    "max_iter": 2000,
+    "n_estimators": 200,
+    "min_samples_leaf": 1,
+    "threshold": 0.5,
+    "runs_dir": "runs",
+    "registry_dir": "registry",
+    "reports_dir": "reports"
+  },
+  "data_id": "fefa8c4e630e998a",
+  "seed_summary": [
+    {
+      "candidate": "logreg C=0.01",
+      "model": "logreg",
+      "mean": 0.7624,
+      "min": 0.7377,
+      "max": 0.7863,
+      "tied_with_best": true
+    },
+    {
+      "candidate": "logreg C=0.1",
+      "model": "logreg",
+      "mean": 0.763,
+      "min": 0.7398,
+      "max": 0.7869,
+      "tied_with_best": true
+    },
+    {
+      "candidate": "logreg C=1.0",
+      "model": "logreg",
+      "mean": 0.7625,
+      "min": 0.7392,
+      "max": 0.7864,
+      "tied_with_best": true
+    },
+    {
+      "candidate": "forest trees=200 leaf=5",
+      "model": "forest",
+      "mean": 0.7395,
+      "min": 0.7266,
+      "max": 0.7528,
+      "tied_with_best": false
+    },
+    {
+      "candidate": "forest trees=200 leaf=20",
+      "model": "forest",
+      "mean": 0.7313,
+      "min": 0.7105,
+      "max": 0.7501,
+      "tied_with_best": false
+    },
+    {
+      "candidate": "forest trees=200 leaf=1",
+      "model": "forest",
+      "mean": 0.7217,
+      "min": 0.7145,
+      "max": 0.7331,
+      "tied_with_best": false
+    }
+  ],
+  "validation": {
+    "val_average_precision": 0.7623915881028591,
+    "val_recall": 0.5794701986754967,
+    "val_precision": 0.7113821138211383,
+    "val_f1": 0.6386861313868614,
+    "val_accuracy": 0.835,
+    "val_missed_empty": 127,
+    "val_false_alarms": 71
+  },
+  "test": {
+    "test_average_precision": 0.8020812126322147,
+    "test_recall": 0.609271523178808,
+    "test_precision": 0.7666666666666667,
+    "test_f1": 0.6789667896678967,
+    "test_accuracy": 0.855,
+    "test_missed_empty": 118,
+    "test_false_alarms": 56
+  },
+  "baseline": {
+    "val_average_precision": 0.25166666666666665,
+    "val_recall": 0.0,
+    "val_precision": 0.0,
+    "val_f1": 0.0,
+    "val_accuracy": 0.7483333333333333,
+    "val_missed_empty": 302,
+    "val_false_alarms": 0,
+    "test_average_precision": 0.25166666666666665,
+    "test_recall": 0.0,
+    "test_precision": 0.0,
+    "test_f1": 0.0,
+    "test_accuracy": 0.7483333333333333,
+    "test_missed_empty": 302,
+    "test_false_alarms": 0
+  }
+}
