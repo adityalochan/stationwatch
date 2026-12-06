@@ -1,0 +1,12 @@
+# The sweep: six runs of two kinds of model, each a config file plus changes.
+runs:
+  - {config: configs/base.yaml, C: 0.01}
+  - {config: configs/base.yaml, C: 0.1}
+  - {config: configs/base.yaml, C: 1.0}
+  - {config: configs/forest.yaml, min_samples_leaf: 1}
+  - {config: configs/forest.yaml, min_samples_leaf: 5}
+  - {config: configs/forest.yaml, min_samples_leaf: 20}
+
+# The best candidates are repeated on these seeds (new split and new model each).
+repeat_top: 3
+seeds: [42, 1, 2]
