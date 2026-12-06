@@ -1,0 +1,44 @@
+{
+  "version": "v0001",
+  "created": "2026-12-06T12:35:34",
+  "note": "First working model, saved before the sweep. It is not the version we ship.",
+  "config": {
+    "seed": 42,
+    "model": "logreg",
+    "C": 1.0,
+    "max_iter": 2000,
+    "n_estimators": 200,
+    "min_samples_leaf": 1,
+    "threshold": 0.5,
+    "runs_dir": "runs",
+    "registry_dir": "registry",
+    "reports_dir": "reports"
+  },
+  "metrics": {
+    "val_average_precision": 0.7617852185690938,
+    "val_recall": 0.5993377483443708,
+    "val_precision": 0.7042801556420234,
+    "val_f1": 0.6475849731663685,
+    "val_accuracy": 0.8358333333333333,
+    "val_missed_empty": 121,
+    "val_false_alarms": 76
+  },
+  "baseline": {
+    "val_average_precision": 0.25166666666666665,
+    "val_recall": 0.0,
+    "val_precision": 0.0,
+    "val_f1": 0.0,
+    "val_accuracy": 0.7483333333333333,
+    "val_missed_empty": 302,
+    "val_false_alarms": 0
+  },
+  "data_id": "fefa8c4e630e998a",
+  "model_sha256": "2d862538d07f80bd2aa5c0f102d8f6b17da93b0207202f9f37dd0096a2b3f7a3",
+  "libraries": {
+    "python": "3.12.16",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "joblib": "1.6.0"
+  }
+}
