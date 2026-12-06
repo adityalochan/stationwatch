@@ -1,0 +1,15 @@
+# Secrets and local settings
+.env
+
+# Run log (every run is also summarized in reports/results.csv)
+runs/
+
+# Caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.gradio/
+.DS_Store
