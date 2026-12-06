@@ -1,0 +1,9 @@
+# Default settings for a run. Change a value here, not in the code.
+seed: 42
+model: logreg
+C: 1.0
+max_iter: 2000
+threshold: 0.5
+runs_dir: runs
+registry_dir: registry
+reports_dir: reports
