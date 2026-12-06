@@ -16,6 +16,7 @@ import yaml
 
 from .card import write_card
 from .config import ConfigError, load_config, load_dotenv
+from .data import fingerprint, load_split
 from .registry import save_version
 from .tracking import RunLog
 from .train import baseline, score_test, train
@@ -29,15 +30,16 @@ def describe(cfg):
     return f"forest trees={cfg.n_estimators} leaf={cfg.min_samples_leaf}"
 
 
+def rounded(metrics):
+    return {k: round(v, 4) if isinstance(v, float) else v for k, v in metrics.items()}
+
+
 def run_one(cfg, log, stage):
     """Train, record the run as it happens, and return a row for the results."""
     model, metrics, data_id = train(cfg)
     run_id = log.record(cfg.as_dict(), metrics, data_id, note=stage)
     row = {"run_id": run_id, "stage": stage, "candidate": describe(cfg)}
-    rounded = {
-        k: round(v, 4) if isinstance(v, float) else v for k, v in metrics.items()
-    }
-    row |= {"seed": cfg.seed, "data_id": data_id} | rounded
+    row |= {"seed": cfg.seed, "data_id": data_id} | rounded(metrics)
     print(
         f"{run_id}  {stage:<8} {row['candidate']:<28} seed {cfg.seed:<3} "
         f"val AP {metrics['val_average_precision']:.3f}"
@@ -82,15 +84,17 @@ def sweep(args, environ):
     reports = Path(first.reports_dir)
 
     _, base_val = baseline(first)
-    base_id = log.record(first.as_dict(), base_val, "", note="baseline")
+    data_id = fingerprint(*load_split(first.seed)["train"])
+    base_id = log.record(first.as_dict(), base_val, data_id, note="baseline")
     rows = [
         {
             "run_id": base_id,
             "stage": "baseline",
             "candidate": "most common label",
             "seed": first.seed,
+            "data_id": data_id,
         }
-        | base_val
+        | rounded(base_val)
     ]
     print(f"baseline val AP {base_val['val_average_precision']:.3f}")
 
