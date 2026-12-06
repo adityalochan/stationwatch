@@ -1,0 +1,22 @@
+stationwatch app check, 2026-12-06, macOS, conda env lab10-ship-a-model
+Started from the repository root.
+
+1. Start line
+   Command: MODEL_ROOT=registry MODEL_VERSION=v0002 python -m stationwatch.serve
+   stationwatch: serving model v0002 from registry/ (MODEL_VERSION=v0002, warning threshold 0.5)
+   * Running on local URL:  http://127.0.0.1:7860
+
+2. One prediction
+   Station: weekday rush hour, 19 docks with only 3 bikes, restocked 4 hours ago.
+   Inputs: hour=17, weekday=2, temp_c=18.0, rain_mm=0.0, capacity=19, bikes_now=3,
+           event_nearby=0, minutes_since_restock=240
+   Output: chance of running empty in the next hour = 0.702
+           Decision = WARNING: likely to run empty (at or above 0.5)
+
+3. Out-of-range input (same station, hour=25)
+   Message shown by the app: hour must be between 5 and 22, got 25.
+
+4. Start with a version that does not exist
+   Command: MODEL_ROOT=registry MODEL_VERSION=v9999 python -m stationwatch.serve
+   stationwatch cannot start: model version v9999 not found in registry/; available versions: v0001, v0002
+   (exit code 1, no traceback)
