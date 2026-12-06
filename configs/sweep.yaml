@@ -7,6 +7,5 @@ runs:
   - {config: configs/forest.yaml, min_samples_leaf: 5}
   - {config: configs/forest.yaml, min_samples_leaf: 20}
 
-# The best candidates are repeated on these seeds (new split and new model each).
-repeat_top: 3
+# Every candidate is repeated on these seeds (a new split and a new model each).
 seeds: [42, 1, 2]
